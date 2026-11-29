@@ -148,6 +148,39 @@ anterior, o los filtros por día dejan de funcionar:
 
 ---
 
+## Paso 1 ter · Abrir la corrida en la Bitácora (marca de tiempo)
+
+Ya tienes el Excel descargado y validado y vas a empezar a volcar la información
+en el HTML. **Antes de tocar el HTML**, abre el registro de ejecución en la base
+`Bitácora` (`collection://4204c6f8-c23f-8158-bae8-000bdfbb3f41`). Es una fila
+propia de esta corrida, aparte del contador del ciclo del Paso 6.
+
+La hora sale del reloj, nunca escrita a mano, porque la máquina está en UTC:
+
+```
+TZ=America/Bogota date '+%Y-%m-%dT%H:%M:00-05:00'
+```
+
+`notion-create-pages` sobre el `data_source_id` de la Bitácora:
+
+| Propiedad | Valor |
+|---|---|
+| `Registro` (título) | `INCOMELEC · Informe Diario de Tesorería · corrida <AAAA-MM-DD del corte>` |
+| `Tipo` | `Corrida del agente` |
+| `Cliente` | `INCOMELEC` |
+| `Fuente` | `Agente` |
+| `Cadencia` | `Diario` |
+| `Ciclo` | `AAAA-MM` |
+| `Estado` | `En curso` |
+| `date:Fecha:start` | la fecha del corte, con `date:Fecha:is_datetime` = 0 |
+| `date:Inicio:start` | la hora de Bogotá del reloj, con `date:Inicio:is_datetime` = 1 |
+| `Detalle` | el archivo fuente y el corte |
+
+Guarda la URL que devuelve: es la fila que cierras al final.
+
+**Si la corrida termina en silencio, esta fila no se crea.** Si no llegó el Excel
+o el corte ya estaba publicado, no hay transformación que medir.
+
 ## Paso 2 · Actualizar el HTML
 
 Lee y sigue **al pie de la letra** el archivo
@@ -468,6 +501,26 @@ Base de datos: `LIDATO QUEST · Bitácora`
 |---|---|
 | `data_source_id` / tabla SQL | `collection://4204c6f8-c23f-8158-bae8-000bdfbb3f41` |
 | `database_id` | `4204c6f8-c23f-817c-b300-d2072cbfa25e` |
+
+### 6.0 · Cerrar la corrida en la Bitácora
+
+Justo después de enviar el correo, y antes de tocar el contador, vuelve a sacar
+la hora del reloj y cierra con `notion-update-page` (`update_properties`) la
+fila que abriste en el Paso 1 ter:
+
+| Propiedad | Valor |
+|---|---|
+| `date:Fin:start` | la hora de Bogotá al terminar, con `date:Fin:is_datetime` = 1 |
+| `Estado` | `Completado` |
+| `Enlace` | la URL pública del panel |
+| `Detalle` | lo que traía más el commit, el id del correo de Resend y la duración en minutos |
+
+**Nunca dejes una fila de corrida abierta.** Si la actualización, el push o el
+correo fallan después de haberla creado, ciérrala igual con `date:Fin`, pon
+`Estado` = `Vencido` y describe el fallo en `Detalle`.
+
+La fila del ciclo del 6.1 en adelante **no** lleva `Inicio` ni `Fin`: esos dos
+campos son solo de las filas de corrida.
 
 ### 6.1 · Busca la fila del ciclo del mes
 
