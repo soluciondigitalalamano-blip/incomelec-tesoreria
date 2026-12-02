@@ -82,31 +82,38 @@ window.PORTAL = {
       descripcion: 'Flujo de caja, saldos bancarios y pagos del día.',
       url: './PANEL DIARIO/', icono: 'gauge',
       frecuencia: 'Se actualiza cada día hábil', entrega: { cada: 'habil' }, margenDias: 1,
-      actualizado: '2026-12-02T08:26', periodo: 'Corte 2 dic 2026', alerta: null
+      actualizado: '2026-12-02T08:44', periodo: 'Corte 2 dic 2026', alerta: null
     },
     {
-      id: 'noviembre', tipo: 'mensual', codigo: '02', nombre: 'Noviembre',
+      id: 'diciembre', tipo: 'mensual', codigo: '02', nombre: 'Diciembre',
       descripcion: 'Informe de tesorería del mes en curso.',
+      url: './DICIEMBRE/', icono: 'calendar',
+      frecuencia: 'Se actualiza cada semana', entrega: { cada: 'semana', dia: 3 }, proxima: '2026-12-09', margenDias: 1,
+      actualizado: '2026-12-02T08:44', periodo: 'Diciembre 2026', alerta: null
+    },
+    {
+      id: 'noviembre', tipo: 'mensual', codigo: '03', nombre: 'Noviembre',
+      descripcion: 'Informe de tesorería del mes cerrado.',
       url: './NOVIEMBRE/', icono: 'calendar',
-      frecuencia: 'Se actualiza cada semana', entrega: { cada: 'semana', dia: 3 }, proxima: '2026-11-11', margenDias: 1,
+      frecuencia: 'Mes cerrado', cerrado: true,
       actualizado: '2026-12-02T08:26', periodo: 'Noviembre 2026', alerta: null
     },
     {
-      id: 'octubre', tipo: 'mensual', codigo: '03', nombre: 'Octubre',
+      id: 'octubre', tipo: 'mensual', codigo: '04', nombre: 'Octubre',
       descripcion: 'Informe de tesorería del mes cerrado.',
       url: './OCTUBRE/', icono: 'calendar',
       frecuencia: 'Mes cerrado', cerrado: true,
       actualizado: '2026-10-28', periodo: 'Octubre 2026', alerta: null
     },
     {
-      id: 'septiembre', tipo: 'mensual', codigo: '04', nombre: 'Septiembre',
+      id: 'septiembre', tipo: 'mensual', codigo: '05', nombre: 'Septiembre',
       descripcion: 'Informe de tesorería del mes cerrado.',
       url: './SEPTIEMBRE/', icono: 'calendar',
       frecuencia: 'Mes cerrado', cerrado: true,
       actualizado: '2026-09-28T08:39', periodo: 'Septiembre 2026', alerta: null
     },
     {
-      id: 'guia', tipo: 'guia', clase: 'guia', codigo: '05', nombre: 'Guía de Cuadro de Mando de Tesorería',
+      id: 'guia', tipo: 'guia', clase: 'guia', codigo: '06', nombre: 'Guía de Cuadro de Mando de Tesorería',
       descripcion: 'Cómo leer e interpretar los indicadores de tesorería.',
       url: './GUIA DE CUADRO DE MANDO DE TESORERIA/', icono: 'book',
       frecuencia: 'Documento de referencia', boton: 'Ver guía',
