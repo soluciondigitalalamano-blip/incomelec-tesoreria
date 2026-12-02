@@ -15,7 +15,20 @@ Tienes dos insumos: `DIARIO_BANCOS.xlsx` (datos nuevos del día) y `index.html` 
 5. **Estado explícito de cada línea de la solicitud** (nacional e internacional), en la pestaña y en los popovers:
     - ✓ pagado (verde) · ◐ abono con pendiente (naranja) · ✗ no pagado (rojo).
     - Una línea sin pago nunca queda "en blanco": siempre lleva la marca roja de no pagado.
-6. **Cambia solo lo que se pidió.** No quites ni agregues secciones, acumulados o datos que no estén en la instrucción. Si algo de lo que existe contradice estas reglas, pregúntalo en el chat antes de tocarlo.
+6. **Los traslados entre cuentas no suman en los pagos.** Mover plata entre cuentas
+    del grupo no es un pago: compras de divisas entre empresas, traslados
+    interempresa y traslados entre cuentas propias quedan **fuera** de todo total
+    consolidado de pagos (tarjeta «Pagado en la semana», «Egresos del día por
+    concepto», «Detallado de pagos ejecutados» y el popover de ejecutado). Esos
+    movimientos viven **solo arriba, en la sección de bancos**: el flujo «Pagos» de
+    la tarjeta del banco, su «Semana:» y la tabla de pagos del día de su popover,
+    donde son necesarios para que `apertura + ingresos − pagos = saldo` cierre.
+    Pedido por el cliente el 2-dic-2026. Los pagos consolidados más los traslados
+    deben dar siempre los flujos de pagos por banco; esa resta se verifica con
+    código. Los ingresos se dejan como vienen mientras el cliente no pida lo mismo
+    para esa pata.
+
+7. **Cambia solo lo que se pidió.** No quites ni agregues secciones, acumulados o datos que no estén en la instrucción. Si algo de lo que existe contradice estas reglas, pregúntalo en el chat antes de tocarlo.
 
 ---
 
