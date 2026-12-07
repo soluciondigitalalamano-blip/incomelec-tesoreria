@@ -81,6 +81,20 @@ de ayer, el cliente la lee como movimiento de hoy.
 4. El acumulado de la semana puede quedar como **un KPI suelto y rotulado**
    («Acumulado semana»), que es el dato secundario que pide la regla 3. Lo que no
    puede quedar es una fila de otro día dentro de la tabla.
+5. **La fila `Ingresos / Pagos` de la tarjeta de banco también es del día del
+   corte**, no solo el popover. Vale para **todas** las tarjetas: las nacionales,
+   las internacionales (Occidente, Davivienda Miami) y las de trazabilidad de
+   Ecuador y México. Si ese banco no tuvo movimiento el día del corte, los dos
+   valores van en `—`; nunca se dejan los del día anterior porque «no cambiaron».
+   Lo de la semana vive aparte, en la línea `Semana: …` o en un rótulo
+   «Acumulado semana …», siempre marcado como semanal.
+   Reclamo de la clienta el 7-dic-2026: Occidente seguía mostrando USD 33.000 /
+   USD 11.517,6, Miami USD 65.162 / USD 48.802 y Santander MXN 19.721, que eran
+   los movimientos del 4 dic. Las tarjetas de Ecuador y México traían además el
+   bloque rotulado «Movimientos · semana desde el …»: ese bloque se rotula con el
+   día del corte, y el acumulado de la semana va detrás, como dato secundario.
+   Antes de publicar, recorre las diez tarjetas y comprueba que cada flujo
+   coincide con los movimientos de ese banco en el Excel del día.
 
 La resta del KPI puede no dar exacta si la fuente trae diferencias (Paso 1 bis
 punto 5 del runbook). Esa diferencia se reporta en la notificación y **no** se
